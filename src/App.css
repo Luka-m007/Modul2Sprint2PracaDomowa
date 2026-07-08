@@ -1,0 +1,37 @@
+h1 {
+	font-size: 52px;
+}
+
+.start-btn {
+	background-color: #4169e1;
+	width: 100%;
+	border: none;
+	color: #ffff;
+	border-radius: 8px;
+	padding: 10px;
+	font-size: 20px;
+	cursor: pointer;
+}
+
+.question {
+	color: #4169e1;
+	font-size: 24px;
+}
+
+.question-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.answer-btn {
+	background-color: #000000;
+	width: 350px;
+	border: none;
+	color: #ffff;
+	border-radius: 8px;
+	padding: 10px;
+	margin: 10px;
+	font-size: 20px;
+	cursor: pointer;
+}
