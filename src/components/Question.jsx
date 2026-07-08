@@ -1,11 +1,7 @@
-import { Button } from './Button'
+import { Button } from './index'
 export const Question = ({ current, state, setState, questions }) => {
 	return (
-		<div className='question-container'>
-			<h2 className='question'>
-				Pytanie {current.id}: {current.question}
-			</h2>
-
+		<>
 			{current.answers.map(answer => (
 				<Button
 					className='answer-btn'
@@ -24,6 +20,6 @@ export const Question = ({ current, state, setState, questions }) => {
 					{answer.text}
 				</Button>
 			))}
-		</div>
+		</>
 	)
 }

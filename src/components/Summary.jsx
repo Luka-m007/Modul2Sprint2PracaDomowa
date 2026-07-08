@@ -1,34 +1,39 @@
-import { Button } from './Button'
-import { questions } from '../Mockup'
+
+import {Button, questions} from './index'
+
+const result = state => state.score / questions.length >= 0.8
+const percentageResult = state => ((state.score / questions.length) * 100).toFixed(2)
 
 export const Summary = ({ state, setState, initialState }) => {
 	return (
-		<div>
-			<h2>{state.score / questions.length >= 0.8 ? 'Gratulacje! Quiz zaliczony!' : 'Niestety, quiz niezaliczony'}</h2>
-			<span>
-				Twoj wynik to: {(state.score / questions.length) * 100}% {state.score} z {questions.length} poprawnych
-				odpowiedzi
+		<div className='summary-container'>
+			<h2 style={{ color: result(state) ? 'green' : 'red' }}>
+				{result(state) ? 'Gratulacje! Quiz zaliczony!' : 'Niestety, quiz niezaliczony'}
+			</h2>
+			<span className='span-score'>
+				Twoj wynik to: <span style={{ color: result(state) ? 'green' : 'red' }}>{percentageResult(state)}%</span> (
+				{state.score} z {questions.length} poprawnych odpowiedzi)
 			</span>
 			<div className='summary'>
-				przez {questions.length} pytania, udzieliłeś odpowiedzi na {state.userAnswers.length} pytania. Oto szczegóły
-				Twoich odpowiedzi:
-				<ul>
-					{state.userAnswers.map((answer) => {
+				<div className='summary-list'>
+					{state.userAnswers.map(answer => {
 						const question = questions.find(q => q.id === answer.questionId)
 						return (
-							<li key={answer.questionId}>
-								<span style={{ color: '#4169e1' }}>
+							<div key={answer.questionId}>
+								<span className='summary-question-span' style={{ color: '#4169e1' }}>
 									Pytanie {question.id}: {question.question}
-								</span>{' '}
-								<br />
-								Twoja odpowiedź: <span style={{ color: answer.correct ? 'green' : 'red' }}>{answer.answer}</span>
-								<br />
-							</li>
+								</span>
+								<p className='summary-answer'>
+									Twoja odpowiedź: <span style={{ color: answer.correct ? 'green' : 'red' }}>{answer.answer}</span>
+								</p>
+							</div>
 						)
 					})}
-				</ul>
+				</div>
 			</div>
-			<Button onClick={() => setState(initialState)}>Powrót do startu</Button>
+			<Button className='return-btn btn' onClick={() => setState(initialState)}>
+				Powrót do startu
+			</Button>
 		</div>
 	)
 }
